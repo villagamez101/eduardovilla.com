@@ -30,9 +30,19 @@ const posts = (await getCollection("blog", ({ data }) => data.lang === "es" && !
             class="reveal group grid gap-2 py-6 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8"
             style={`--d:${Math.min(i * 60, 240)}ms`}
           >
-            <span>
-              <span class="display-3 block transition-colors group-hover:text-[var(--accent-text)]">{post.data.title}</span>
-              <span class="measure mt-2 block text-sm ink-soft">{post.data.description}</span>
+            <span class="flex items-start gap-5">
+              {post.data.thumb && (
+                <img
+                  src={post.data.thumb}
+                  alt=""
+                  loading="lazy"
+                  class="hidden h-20 w-20 shrink-0 border border-[var(--line)] object-cover sm:block"
+                />
+              )}
+              <span>
+                <span class="display-3 block transition-colors group-hover:text-[var(--accent-text)]">{post.data.title}</span>
+                <span class="measure mt-2 block text-sm ink-soft">{post.data.description}</span>
+              </span>
             </span>
             <time class="label tabular-nums" datetime={post.data.date.toISOString()}>
               {post.data.date.toLocaleDateString("es-MX", { year: "numeric", month: "long" })}

@@ -25,6 +25,14 @@ const { Content } = await render(post);
         </time>
       </div>
     </header>
+    {post.data.thumb && (
+      <img
+        src={post.data.thumb}
+        alt=""
+        class="mt-10 w-full border border-[var(--line)] object-cover"
+        style="aspect-ratio: 16 / 9"
+      />
+    )}
     <div class="reveal prose-custom mt-12 measure">
       <Content />
     </div>

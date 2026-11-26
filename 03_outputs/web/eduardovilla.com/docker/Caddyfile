@@ -5,3 +5,15 @@
 dev.eduardovilla.com {
 	reverse_proxy 127.0.0.1:4321
 }
+
+hermes.eduardovilla.com {
+	reverse_proxy 127.0.0.1:9119
+}
+
+# Plataforma de capacitacion (Next.js en systemd user service)
+cursos.marego.mx {
+	reverse_proxy 127.0.0.1:3010
+	request_body {
+		max_size 501MB
+	}
+}
